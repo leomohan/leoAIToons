@@ -47,8 +47,11 @@
     font-size: clamp(24px, 5vw, 36px); font-weight: 900; letter-spacing: 1px;
     text-transform: uppercase; text-shadow: 0 2px 4px rgba(0,0,0,0.35); margin: 0;
   }
-  .site-header p {
-    font-size: clamp(13px, 2.5vw, 16px); color: #FFE082; margin-top: 6px; font-weight: 700;
+  .site-header p.copy {
+    font-size: clamp(14px, 2.5vw, 17px); color: #FFE082; margin-top: 6px; font-weight: 900; letter-spacing: 1px;
+  }
+  .site-header .slogan {
+    font-size: clamp(15px, 3vw, 19px); color: #fff; margin-top: 4px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px;
   }
   .container { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
   .section-title {
@@ -59,14 +62,244 @@
     text-align: center; color: var(--muted); font-size: clamp(13px, 2.5vw, 15px);
     margin-bottom: 24px; font-weight: 600;
   }
+
+  .featured {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 26px;
+    border: 5px solid var(--red);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+  .featured::before {
+    content: "LATEST";
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 900;
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    z-index: 3;
+  }
+  .featured .badge {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .featured h2 {
+    font-size: clamp(18px, 4vw, 24px);
+    font-weight: 900;
+    color: var(--red-dark);
+    margin-bottom: 10px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .featured-image-wrap {
+    text-align: center;
+    margin: 0 auto;
+    max-width: 100%;
+  }
+  .featured-image-wrap img {
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    border: 3px solid var(--red);
+    background: var(--white);
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .featured-image-wrap img:hover { transform: scale(1.02); filter: brightness(1.04); }
+  .featured .caption {
+    text-align: center;
+    margin-top: 10px;
+    font-size: clamp(14px, 3vw, 18px);
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .featured .caption span { color: var(--red-dark); }
+  .carousel-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px 12px 16px;
+    box-shadow: var(--shadow);
+    border: 4px solid var(--red);
+    width: 100%;
+  }
+  .carousel-viewport { position: relative; overflow: hidden; border-radius: 10px; width: 100%; }
+  .carousel-track {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+  }
+  .carousel-track::-webkit-scrollbar { display: none; }
+  .carousel-item {
+    flex: 0 0 auto;
+    width: 30%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    background: var(--white);
+    transition: border-color 0.2s ease, transform 0.15s ease;
+    cursor: pointer;
+  }
+  .carousel-item:hover { border-color: var(--red); transform: translateY(-2px); }
+  .carousel-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .carousel-item .thumb-cap {
+    padding: 6px 8px 3px;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--red-dark);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .carousel-item .thumb-sub {
+    padding: 0 8px 8px;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    font-weight: 600;
+  }
+  .carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    user-select: none;
+    transition: background 0.2s ease, transform 0.1s ease;
+  }
+  .carousel-nav:hover { background: var(--red-dark); transform: translateY(-50%) scale(1.08); }
+  .carousel-nav:active { transform: translateY(-50%) scale(0.95); }
+  .carousel-nav:disabled { opacity: 0.45; cursor: default; background: #e0e0e0; color: #aaa; }
+  .carousel-nav.nav-prev { left: 6px; }
+  .carousel-nav.nav-next { right: 6px; }
+  .nav-hint { text-align: center; color: var(--muted); font-size: 12px; margin-top: 8px; font-weight: 600; }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 20, 20, 0.92);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .lightbox.open { display: flex; }
+  .lightbox .close {
+    position: absolute;
+    top: 20px; right: 24px;
+    width: 44px; height: 44px;
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    font-size: 26px;
+    font-weight: 900;
+    cursor: pointer;
+    z-index: 1001;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    transition: background 0.2s ease;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lightbox .close:hover { background: var(--red-dark); }
+  .lightbox-content {
+    position: relative;
+    max-width: 92vw;
+    max-height: 85vh;
+    text-align: center;
+    animation: zoomIn 0.22s ease;
+  }
+  @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 75vh;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    background: var(--white);
+  }
+  .lightbox .title {
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 900;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .lightbox .latest-tag {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 900;
+    padding: 3px 8px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .footer { text-align: center; padding: 22px 10px; color: var(--muted); font-size: 12px; font-weight: 700; }
+  .footer a { color: var(--red-dark); text-decoration: underline; font-weight: 900; }
+  @media (max-width: 700px) {
+    .carousel-item { width: 100%; }
+    .site-header .logo { width: 70px; height: 70px; }
+    .container { padding: 16px 12px 40px; }
+  }
 </style>
+
 </head>
 <body>
 
 <header class="site-header">
   <img src="logo.jpg" alt="Leo AI Toons logo" class="logo">
   <h1>Leo AI Toons</h1>
-  <p>Cartoon Gallery &mdash; bright, bold, colorful</p>
+  <p class="copy">&copy; leoAIToons</p>
+  <p class="slogan">Cartoon Gallery</p>
 </header>
 
 <div class="container">
@@ -82,7 +315,7 @@
 
   <section class="carousel-card" aria-labelledby="carousel-title">
     <h2 id="carousel-title" class="section-title" style="margin-bottom:6px">All Cartoons</h2>
-    <p class="section-sub" style="margin-bottom:16px">Swipe or click the arrows &mdash; two toons at a time.</p>
+    <p class="section-sub" style="margin-bottom:16px">Swipe or click the arrows &mdash; three toons at a time.</p>
 
     <div class="carousel-viewport">
       <button class="carousel-nav nav-prev" id="prevBtn" aria-label="Previous cartoons" disabled>&#10094;</button>
@@ -107,6 +340,7 @@
     <div class="title" id="lbTitle"></div>
   </div>
 </div>
+
 <script>
   const total = 28;
   const track = document.getElementById('track');
@@ -141,8 +375,9 @@
     nextBtn.style.opacity = nextBtn.disabled ? '0.45' : '1';
   }
   function scrollByStep(step) {
-    const stepPx = viewport.clientWidth * step;
-    track.scrollBy({ left: stepPx, behavior: 'smooth' });
+    const itemWidth = track.querySelector('.carousel-item')?.offsetWidth || viewport.clientWidth / 3;
+    const gap = 10;
+    track.scrollBy({ left: step * (itemWidth + gap), behavior: 'smooth' });
     setTimeout(updateNav, 300);
   }
   prevBtn.addEventListener('click', () => scrollByStep(-1));
@@ -179,6 +414,6 @@
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 </script>
+
 </body>
 </html>
-
