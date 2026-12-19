@@ -211,6 +211,31 @@
     display: flex; align-items: center; justify-content: center;
   }
   .lightbox .close:hover { background: var(--primary-dark); }
+  .lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(26, 58, 92, 0.85);
+    color: var(--white);
+    border: none;
+    font-size: 24px;
+    font-weight: 900;
+    cursor: pointer;
+    z-index: 1001;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    transition: background 0.2s ease, transform 0.1s ease;
+  }
+  .lightbox-nav:hover { background: var(--primary); transform: scale(1.08); }
+  .lightbox-nav:active { transform: scale(0.95); }
+  .lightbox-nav.nav-prev { left: 16px; }
+  .lightbox-nav.nav-next { right: 16px; }
   .lightbox-content {
     position: relative;
     max-width: 92vw;
@@ -300,6 +325,8 @@
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
   <button class="close" id="lightboxClose" aria-label="Close">&#10006;</button>
+  <button class="lightbox-nav nav-prev" id="lbPrev" aria-label="Previous cartoon">&#10094;</button>
+  <button class="lightbox-nav nav-next" id="lbNext" aria-label="Next cartoon">&#10095;</button>
   <div class="lightbox-content">
     <span class="latest-tag" id="lbTag"></span>
     <img id="lbImage" src="" alt="">
@@ -359,17 +386,36 @@
   const lbTitle = document.getElementById('lbTitle');
   const lbTag = document.getElementById('lbTag');
   const lbClose = document.getElementById('lightboxClose');
-  function openLightbox(imgEl) {
-    const src = imgEl.getAttribute('src');
-    const num = imgEl.getAttribute('data-number');
-    const isLatest = num === String(total);
-    lbImage.src = src; lbImage.alt = imgEl.getAttribute('alt');
-    lbTitle.textContent = `Leo AI Toons #${num}`;
-    lbTag.textContent = isLatest ? 'LATEST &mdash; latest.jpg (#28)' : `Leo AI Toons #${num}`;
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+  let currentNum = 1;
+  const numbers = [];
+  for (let i = total; i >= 1; i--) numbers.push(i);
+  function showLightboxNumber(num) {
+    currentNum = parseInt(num);
+    const padded = String(currentNum).padStart(2, '0');
+    const isLatest = currentNum === total;
+    const src = isLatest ? 'latest.jpg' : `leoAIToons-${padded}.jpg`;
+    lbImage.src = src;
+    lbImage.alt = `Leo AI Toons #${currentNum}`;
+    lbTitle.textContent = `Leo AI Toons #${currentNum}`;
+    lbTag.textContent = isLatest ? 'LATEST &mdash; latest.jpg (#28)' : `Leo AI Toons #${currentNum}`;
     lbTag.style.display = isLatest ? 'inline-block' : 'none';
+  }
+  function openLightbox(imgEl) {
+    const num = imgEl.getAttribute('data-number');
+    showLightboxNumber(num);
     lightbox.setAttribute('aria-hidden', 'false');
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
+  }
+  function goLightboxPrev() {
+    let idx = numbers.indexOf(currentNum);
+    if (idx > 0) showLightboxNumber(numbers[idx - 1]);
+  }
+  function goLightboxNext() {
+    let idx = numbers.indexOf(currentNum);
+    if (idx < numbers.length - 1) showLightboxNumber(numbers[idx + 1]);
   }
   function closeLightbox() {
     lightbox.setAttribute('aria-hidden', 'true');
@@ -377,8 +423,16 @@
     document.body.style.overflow = '';
   }
   lbClose.addEventListener('click', closeLightbox);
+  lbPrev.addEventListener('click', (e) => { e.stopPropagation(); goLightboxPrev(); });
+  lbNext.addEventListener('click', (e) => { e.stopPropagation(); goLightboxNext(); });
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+    if (lightbox.classList.contains('open')) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goLightboxPrev(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); goLightboxNext(); }
+    }
+  });
 </script>
 
 </body>
