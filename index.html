@@ -7,15 +7,15 @@
 <meta name="description" content="Leo AI Toons cartoon gallery — latest cartoon on top, scrollable carousel below.">
 <style>
   :root {
-    --bg: #FFF176;
-    --red: #F44336;
-    --red-dark: #D32F2F;
-    --amber: #FFC107;
+    --bg: #f8f9fa;
+    --primary: #1a3a5c;
+    --primary-dark: #0d2a4a;
+    --accent: #2e6da4;
     --white: #ffffff;
-    --ink: #212121;
-    --muted: #4A4A4A;
-    --shadow: 0 4px 12px rgba(0,0,0,0.12);
-    --radius: 12px;
+    --ink: #2c3e50;
+    --muted: #6c757d;
+    --shadow: 0 4px 12px rgba(0,0,0,0.10);
+    --radius: 10px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -26,7 +26,7 @@
     min-height: 100vh;
   }
   .site-header {
-    background: var(--red);
+    background: var(--primary);
     color: var(--white);
     text-align: center;
     padding: 12px 10px;
@@ -39,7 +39,7 @@
     font-size: 22px; font-weight: 900; margin: 0 3px; text-transform: uppercase; letter-spacing: 0.5px;
   }
   .site-header p.copy {
-    font-size: 13px; color: #FFE082; margin: 0; font-weight: 900; letter-spacing: 0.5px;
+    font-size: 13px; color: var(--white); margin: 0; font-weight: 900; letter-spacing: 0.5px;
   }
   .site-header .slogan {
     font-size: 14px; color: var(--white); margin: 2px 0 0; font-weight: 900;
@@ -47,7 +47,7 @@
   .container { max-width: 1000px; margin: 0 auto; padding: 16px 12px 40px; }
   .section-title {
     font-size: 18px; font-weight: 900; text-align: center;
-    color: var(--red-dark); margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--primary-dark); margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.5px;
   }
   .section-sub {
     text-align: center; color: var(--muted); font-size: 12px; margin-bottom: 14px; font-weight: 600;
@@ -59,13 +59,13 @@
     padding: 14px 12px;
     box-shadow: var(--shadow);
     margin-bottom: 18px;
-    border: 3px solid var(--red);
+    border: 3px solid var(--primary);
     width: 100%;
   }
   .featured .badge {
     display: inline-block;
-    background: var(--amber);
-    color: var(--ink);
+    background: var(--accent);
+    color: var(--white);
     font-size: 11px;
     font-weight: 900;
     padding: 3px 10px;
@@ -75,7 +75,7 @@
   .featured h2 {
     font-size: 16px;
     font-weight: 900;
-    color: var(--red-dark);
+    color: var(--primary-dark);
     margin-bottom: 8px;
     text-align: center;
     text-transform: uppercase;
@@ -89,7 +89,7 @@
     margin: 0 auto;
     border-radius: 8px;
     box-shadow: 0 4px 14px rgba(0,0,0,0.18);
-    border: 2px solid var(--red);
+    border: 2px solid var(--primary);
     background: var(--white);
     cursor: pointer;
     transition: transform 0.15s ease, filter 0.15s ease;
@@ -102,13 +102,13 @@
     font-weight: 800;
     color: var(--ink);
   }
-  .featured .caption span { color: var(--red-dark); }
+  .featured .caption span { color: var(--primary-dark); }
   .carousel-card {
     background: var(--white);
     border-radius: var(--radius);
     padding: 12px 10px 14px;
     box-shadow: var(--shadow);
-    border: 3px solid var(--red);
+    border: 3px solid var(--primary);
     width: 100%;
   }
   .carousel-viewport { position: relative; overflow: hidden; border-radius: 8px; width: 100%; }
@@ -134,7 +134,7 @@
     transition: border-color 0.2s ease, transform 0.15s ease;
     cursor: pointer;
   }
-  .carousel-item:hover { border-color: var(--red); transform: translateY(-2px); }
+  .carousel-item:hover { border-color: var(--primary); transform: translateY(-2px); }
   .carousel-item img {
     width: 100%;
     height: auto;
@@ -145,7 +145,7 @@
     padding: 5px 6px 2px;
     font-size: 11px;
     font-weight: 900;
-    color: var(--red-dark);
+    color: var(--primary-dark);
     text-align: center;
     text-transform: uppercase;
     letter-spacing: 0.4px;
@@ -164,7 +164,7 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: var(--red);
+    background: var(--primary);
     color: var(--white);
     border: none;
     font-size: 18px;
@@ -178,7 +178,7 @@
     user-select: none;
     transition: background 0.2s ease;
   }
-  .carousel-nav:hover { background: var(--red-dark); }
+  .carousel-nav:hover { background: var(--primary-dark); }
   .carousel-nav:disabled { opacity: 0.45; cursor: default; background: #e0e0e0; color: #aaa; }
   .carousel-nav.nav-prev { left: 4px; }
   .carousel-nav.nav-next { right: 4px; }
@@ -199,7 +199,7 @@
     position: absolute;
     top: 16px; right: 20px;
     width: 40px; height: 40px;
-    background: var(--red);
+    background: var(--primary);
     color: var(--white);
     border: none;
     border-radius: 50%;
@@ -210,7 +210,7 @@
     box-shadow: 0 3px 10px rgba(0,0,0,0.5);
     display: flex; align-items: center; justify-content: center;
   }
-  .lightbox .close:hover { background: var(--red-dark); }
+  .lightbox .close:hover { background: var(--primary-dark); }
   .lightbox-content {
     position: relative;
     max-width: 92vw;
@@ -240,8 +240,8 @@
   }
   .lightbox .latest-tag {
     display: inline-block;
-    background: var(--amber);
-    color: var(--ink);
+    background: var(--accent);
+    color: var(--white);
     font-size: 10px;
     font-weight: 900;
     padding: 3px 8px;
@@ -250,7 +250,7 @@
     text-transform: uppercase;
   }
   .footer { text-align: center; padding: 18px 10px; color: var(--muted); font-size: 11px; font-weight: 700; }
-  .footer a { color: var(--red-dark); text-decoration: underline; font-weight: 900; }
+  .footer a { color: var(--primary-dark); text-decoration: underline; font-weight: 900; }
   @media (max-width: 700px) {
     .carousel-item { width: 85%; }
     .site-header .logo { width: 52px; height: 52px; }
@@ -294,8 +294,8 @@
 </div>
 
 <footer class="footer">
-  Leo AI Toons Gallery &bull; Images numbered <strong>leoAIToons-01 through 28</strong> &bull;
-  <a href="https://github.com/leoAIToons" target="_blank" rel="noopener">GitHub Repo</a>
+  <img src="logo.jpg" alt="Leo AI Toons logo" class="footer-logo" style="width:28px;height:28px;vertical-align:middle;margin-right:8px;">
+  &copy; Mohan Krishnamurthy, 2026 &nbsp;|&nbsp; <a href="http://www.leomohan.net" target="_blank" rel="noopener">www.leomohan.net</a>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
