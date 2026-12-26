@@ -3,436 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leo AI Toons Gallery</title>
-<meta name="description" content="Leo AI Toons cartoon gallery — latest cartoon on top, scrollable carousel below.">
-<style>
-  :root {
-    --bg: #f8f9fa;
-    --primary: #1a3a5c;
-    --primary-dark: #0d2a4a;
-    --accent: #2e6da4;
-    --white: #ffffff;
-    --ink: #2c3e50;
-    --muted: #6c757d;
-    --shadow: 0 4px 12px rgba(0,0,0,0.10);
-    --radius: 10px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.5;
-    min-height: 100vh;
-  }
-  .site-header {
-    background: var(--primary);
-    color: var(--white);
-    text-align: center;
-    padding: 12px 10px;
-    box-shadow: var(--shadow);
-  }
-  .site-header .logo {
-    display: block; margin: 0 auto 6px; width: 64px; height: 64px; object-fit: contain;
-  }
-  .site-header h1 {
-    font-size: 22px; font-weight: 900; margin: 0 3px; text-transform: uppercase; letter-spacing: 0.5px;
-  }
-  .site-header p.copy {
-    font-size: 13px; color: var(--white); margin: 0; font-weight: 900; letter-spacing: 0.5px;
-  }
-  .site-header .slogan {
-    font-size: 14px; color: var(--white); margin: 2px 0 0; font-weight: 900;
-  }
-  .container { max-width: 1000px; margin: 0 auto; padding: 16px 12px 40px; }
-  .section-title {
-    font-size: 18px; font-weight: 900; text-align: center;
-    color: var(--primary-dark); margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.5px;
-  }
-  .section-sub {
-    text-align: center; color: var(--muted); font-size: 12px; margin-bottom: 14px; font-weight: 600;
-  }
-
-  .featured {
-    background: var(--white);
-    border-radius: var(--radius);
-    padding: 14px 12px;
-    box-shadow: var(--shadow);
-    margin-bottom: 18px;
-    border: 3px solid var(--primary);
-    width: 100%;
-  }
-  .featured .badge {
-    display: inline-block;
-    background: var(--accent);
-    color: var(--white);
-    font-size: 11px;
-    font-weight: 900;
-    padding: 3px 10px;
-    border-radius: 12px;
-    margin-bottom: 8px;
-  }
-  .featured h2 {
-    font-size: 16px;
-    font-weight: 900;
-    color: var(--primary-dark);
-    margin-bottom: 8px;
-    text-align: center;
-    text-transform: uppercase;
-  }
-  .featured-image-wrap { text-align: center; margin: 0 auto; }
-  .featured-image-wrap img {
-    width: 100%;
-    max-width: 640px;
-    height: auto;
-    display: block;
-    margin: 0 auto;
-    border-radius: 8px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
-    border: 2px solid var(--primary);
-    background: var(--white);
-    cursor: pointer;
-    transition: transform 0.15s ease, filter 0.15s ease;
-  }
-  .featured-image-wrap img:hover { transform: scale(1.02); filter: brightness(1.05); }
-  .featured .caption {
-    text-align: center;
-    margin-top: 8px;
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--ink);
-  }
-  .featured .caption span { color: var(--primary-dark); }
-  .carousel-card {
-    background: var(--white);
-    border-radius: var(--radius);
-    padding: 12px 10px 14px;
-    box-shadow: var(--shadow);
-    border: 3px solid var(--primary);
-    width: 100%;
-  }
-  .carousel-viewport { position: relative; overflow: hidden; border-radius: 8px; width: 100%; }
-  .carousel-track {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    width: 100%;
-    padding-bottom: 4px;
-  }
-  .carousel-track::-webkit-scrollbar { display: none; }
-  .carousel-item {
-    flex: 0 0 auto;
-    width: 30%;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-    border-radius: 8px;
-    border: 2px solid transparent;
-    background: var(--white);
-    transition: border-color 0.2s ease, transform 0.15s ease;
-    cursor: pointer;
-  }
-  .carousel-item:hover { border-color: var(--primary); transform: translateY(-2px); }
-  .carousel-item img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: contain;
-  }
-  .carousel-item .thumb-cap {
-    padding: 5px 6px 2px;
-    font-size: 11px;
-    font-weight: 900;
-    color: var(--primary-dark);
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-  }
-  .carousel-item .thumb-sub {
-    padding: 0 6px 6px;
-    font-size: 10px;
-    color: var(--muted);
-    text-align: center;
-    font-weight: 600;
-  }
-  .carousel-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--primary);
-    color: var(--white);
-    border: none;
-    font-size: 18px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-    user-select: none;
-    transition: background 0.2s ease;
-  }
-  .carousel-nav:hover { background: var(--primary-dark); }
-  .carousel-nav:disabled { opacity: 0.45; cursor: default; background: #e0e0e0; color: #aaa; }
-  .carousel-nav.nav-prev { left: 4px; }
-  .carousel-nav.nav-next { right: 4px; }
-  .nav-hint { text-align: center; color: var(--muted); font-size: 11px; margin-top: 6px; font-weight: 600; }
-  .lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(20, 20, 20, 0.92);
-    z-index: 1000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    backdrop-filter: blur(4px);
-  }
-  .lightbox.open { display: flex; }
-  .lightbox .close {
-    position: absolute;
-    top: 16px; right: 20px;
-    width: 40px; height: 40px;
-    background: var(--primary);
-    color: var(--white);
-    border: none;
-    border-radius: 50%;
-    font-size: 24px;
-    font-weight: 900;
-    cursor: pointer;
-    z-index: 1001;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.5);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .lightbox .close:hover { background: var(--primary-dark); }
-  .lightbox-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(26, 58, 92, 0.85);
-    color: var(--white);
-    border: none;
-    font-size: 24px;
-    font-weight: 900;
-    cursor: pointer;
-    z-index: 1001;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    user-select: none;
-    transition: background 0.2s ease, transform 0.1s ease;
-  }
-  .lightbox-nav:hover { background: var(--primary); transform: scale(1.08); }
-  .lightbox-nav:active { transform: scale(0.95); }
-  .lightbox-nav.nav-prev { left: 16px; }
-  .lightbox-nav.nav-next { right: 16px; }
-  .lightbox-content {
-    position: relative;
-    max-width: 92vw;
-    max-height: 88vh;
-    text-align: center;
-    animation: zoomIn 0.22s ease;
-  }
-  @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
-  .lightbox img {
-    max-width: 100%;
-    max-height: 80vh;
-    height: auto;
-    display: block;
-    margin: 0 auto;
-    border-radius: 6px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-    background: var(--white);
-  }
-  .lightbox .title {
-    color: var(--white);
-    font-size: 16px;
-    font-weight: 900;
-    margin-top: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
-  }
-  .lightbox .latest-tag {
-    display: inline-block;
-    background: var(--accent);
-    color: var(--white);
-    font-size: 10px;
-    font-weight: 900;
-    padding: 3px 8px;
-    border-radius: 10px;
-    margin-bottom: 6px;
-    text-transform: uppercase;
-  }
-  .footer { text-align: center; padding: 18px 10px; color: var(--muted); font-size: 11px; font-weight: 700; }
-  .footer a { color: var(--primary-dark); text-decoration: underline; font-weight: 900; }
-  @media (max-width: 700px) {
-    .carousel-item { width: 85%; }
-    .site-header .logo { width: 52px; height: 52px; }
-    .container { padding: 12px 10px 30px; }
-  }
-</style>
-
+<title>leoAIToons — cartoons about life with AI, by Mohan Krishnamurthy</title>
+<meta name="description" content="Cartoons about AI at work, at home and everywhere in between, by Mohan Krishnamurthy.">
+<meta name="theme-color" content="#ffc52e">
+<link rel="canonical" href="https://leoaitoons.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="leoAIToons — cartoons about life with AI">
+<meta property="og:description" content="Cartoons about AI at work, at home and everywhere in between, by Mohan Krishnamurthy.">
+<meta property="og:url" content="https://leoaitoons.pages.dev/">
+<meta property="og:image" content="https://leoaitoons.pages.dev/latest.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/view.js"></script>
 </head>
 <body>
+<a class="skip" href="#archive">Skip to all cartoons</a>
+<div class="page">
 
-<header class="site-header">
-  <img src="logo.jpg" alt="Leo AI Toons logo" class="logo">
-  <h1>Leo AI Toons</h1>
-  <p class="copy">&copy; leoAIToons</p>
-  <p class="slogan">Cartoon Gallery</p>
+<header class="masthead">
+  <a class="brand" href="#latest"><img src="img/lion-head.webp" alt="" width="160" height="160"><span>leoAIToons</span></a>
+  <nav class="menu" aria-label="Main">
+    <a href="#latest">Latest</a><a href="#archive">All cartoons</a><a href="#about">About</a>
+  </nav>
+  <div class="view-switch" role="group" aria-label="Page layout">
+    <button type="button" data-view-choice="mobile" aria-pressed="false" aria-label="Mobile view" title="Mobile view"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5"/><path d="M7.2 12.4h1.6"/></svg><span>Mobile</span></button>
+    <button type="button" data-view-choice="tablet" aria-pressed="false" aria-label="Tablet view" title="Tablet view"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="1.5" width="11" height="13" rx="1.5"/><path d="M7.2 12.4h1.6"/></svg><span>Tablet</span></button>
+    <button type="button" data-view-choice="desktop" aria-pressed="false" aria-label="Desktop view" title="Desktop view"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1.2"/><path d="M8 11v2.5M5 13.5h6"/></svg><span>Desktop</span></button>
+  </div>
 </header>
 
-<div class="container">
-
-  <section class="featured" aria-labelledby="featured-title">
-    <h2 id="featured-title">Latest Cartoon</h2>
-    <div class="badge">#29 &bull; latest.jpg</div>
-    <div class="featured-image-wrap">
-      <img src="latest.jpg" alt="Latest cartoon #29" data-number="29" onclick="openLightbox(this)">
+<main>
+  <section class="stage" id="latest" aria-label="Cartoon">
+    <button type="button" class="frame" id="enlarge" aria-label="Enlarge this cartoon"><img id="toon" src="latest.jpg" alt="The latest cartoon"></button>
+    <div class="info">
+      <p class="number" id="toonNo"></p>
+      <h1 id="toonTitle">Latest cartoon</h1>
+      <nav class="pager" aria-label="Browse cartoons">
+        <a id="older"><span aria-hidden="true">←</span> Older</a>
+        <a id="random">Surprise me</a>
+        <a id="newer">Newer <span aria-hidden="true">→</span></a>
+      </nav>
+      <p class="actions"><button type="button" id="share">Share this cartoon</button><a id="backLatest" href="#latest">Go to the latest</a></p>
+      <details><summary>Read the words</summary><p id="toonText"></p></details>
     </div>
-    <div class="caption">Latest toon &mdash; <span>Leo AI Toons #29</span> &mdash; Fresh from the oven</div>
   </section>
 
-  <section class="carousel-card" aria-labelledby="carousel-title">
-    <h2 id="carousel-title" class="section-title" style="margin-bottom:6px">All Cartoons</h2>
-    <p class="section-sub" style="margin-bottom:16px">Swipe or click the arrows &mdash; three toons at a time.</p>
-
-    <div class="carousel-viewport">
-      <button class="carousel-nav nav-prev" id="prevBtn" aria-label="Previous cartoons" disabled>&#10094;</button>
-      <div class="carousel-track" id="track"></div>
-      <button class="carousel-nav nav-next" id="nextBtn" aria-label="Next cartoons">&#10095;</button>
+  <section class="archive" id="archive" aria-labelledby="archiveTitle">
+    <div class="archive-head">
+      <h2 id="archiveTitle">All cartoons</h2>
+      <div class="filters">
+        <div class="topics" role="group" aria-label="Topic">
+          <button type="button" data-topic="" aria-pressed="true">Everything</button><button type="button" data-topic="work" aria-pressed="false">At work</button><button type="button" data-topic="life" aria-pressed="false">Everyday life</button><button type="button" data-topic="robots" aria-pressed="false">Robots</button>
+        </div>
+        <input type="search" id="search" aria-label="Search the cartoons" placeholder="Search the words">
+      </div>
     </div>
-    <p class="nav-hint">&#9200; &bull; drag / swipe to scroll &bull; &#9202;</p>
+    <ul class="grid" id="grid"></ul>
+    <p class="none" id="none" role="status" hidden></p>
+    <noscript><p>Turn on JavaScript to browse all the cartoons.</p></noscript>
   </section>
 
-</div>
+  <section class="about" id="about" aria-labelledby="aboutTitle">
+    <img src="img/lion.webp" alt="The leoAIToons lion, holding a sign with the name" width="500" height="750" loading="lazy">
+    <div>
+      <h2 id="aboutTitle">About leoAIToons</h2>
+      <p>AI has moved into our offices, kitchens, classrooms and friendships. leoAIToons is Mohan Krishnamurthy’s cartoon series about how we are getting along with it.</p>
+      <p>To get in touch, or to ask about using a cartoon, visit <a href="https://www.leomohan.net" target="_blank" rel="noopener">www.leomohan.net</a>.</p>
+    </div>
+  </section>
+</main>
 
-<footer class="footer">
-  <img src="logo.jpg" alt="Leo AI Toons logo" class="footer-logo" style="width:28px;height:28px;vertical-align:middle;margin-right:8px;">
-  &copy; Mohan Krishnamurthy, 2026 &nbsp;|&nbsp; <a href="http://www.leomohan.net" target="_blank" rel="noopener">www.leomohan.net</a>
+<footer class="foot">
+  <p>© 2026 | Mohan Krishnamurthy | <a href="https://www.leomohan.net" target="_blank" rel="noopener">www.leomohan.net</a></p>
 </footer>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
-  <button class="close" id="lightboxClose" aria-label="Close">&#10006;</button>
-  <button class="lightbox-nav nav-prev" id="lbPrev" aria-label="Previous cartoon">&#10094;</button>
-  <button class="lightbox-nav nav-next" id="lbNext" aria-label="Next cartoon">&#10095;</button>
-  <div class="lightbox-content">
-    <span class="latest-tag" id="lbTag"></span>
-    <img id="lbImage" src="" alt="">
-    <div class="title" id="lbTitle"></div>
-  </div>
 </div>
 
-<script>
-  const total = 29;
-  const track = document.getElementById('track');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  const numbers = [];
-  for (let i = total; i >= 1; i--) numbers.push(i);
-  numbers.forEach(num => {
-    const padded = String(num).padStart(2, '0');
-    const isLatest = num === total;
-    const item = document.createElement('div');
-    item.className = 'carousel-item';
-    item.setAttribute('role', 'button');
-    item.setAttribute('tabindex', '0');
-    item.setAttribute('aria-label', `Leo AI Toons #${num}`);
-    item.innerHTML = `
-      <img src="leoAIToons-${padded}.jpg" alt="Leo AI Toons #${num}" loading="lazy" data-number="${num}">
-      <div class="thumb-cap">#${num}</div>
-      <div class="thumb-sub">${isLatest ? 'Latest (latest.jpg)' : 'Cartoon'}</div>
-    `;
-    item.onclick = (e) => { e.stopPropagation(); openLightbox(item.querySelector('img')); };
-    item.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(item.querySelector('img')); } };
-    track.appendChild(item);
-  });
-  const viewport = document.querySelector('.carousel-viewport');
-  function updateNav() {
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    const scrolled = track.scrollLeft;
-    prevBtn.disabled = scrolled <= 2;
-    nextBtn.disabled = scrolled >= maxScroll - 2;
-    prevBtn.style.opacity = prevBtn.disabled ? '0.45' : '1';
-    nextBtn.style.opacity = nextBtn.disabled ? '0.45' : '1';
-  }
-  function scrollByStep(step) {
-    const itemWidth = track.querySelector('.carousel-item')?.offsetWidth || viewport.clientWidth / 3;
-    const gap = 10;
-    track.scrollBy({ left: step * (itemWidth + gap), behavior: 'smooth' });
-    setTimeout(updateNav, 300);
-  }
-  prevBtn.addEventListener('click', () => scrollByStep(-1));
-  nextBtn.addEventListener('click', () => scrollByStep(1));
-  track.addEventListener('scroll', updateNav);
-  viewport.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') scrollByStep(-1);
-    if (e.key === 'ArrowRight') scrollByStep(1);
-  });
-  updateNav();
-  const lightbox = document.getElementById('lightbox');
-  const lbImage = document.getElementById('lbImage');
-  const lbTitle = document.getElementById('lbTitle');
-  const lbTag = document.getElementById('lbTag');
-  const lbClose = document.getElementById('lightboxClose');
-  const lbPrev = document.getElementById('lbPrev');
-  const lbNext = document.getElementById('lbNext');
-  let currentNum = 1;
-  for (let i = total; i >= 1; i--) numbers.push(i);
-  function showLightboxNumber(num) {
-    currentNum = parseInt(num);
-    const padded = String(currentNum).padStart(2, '0');
-    const isLatest = currentNum === total;
-    const src = isLatest ? 'latest.jpg' : `leoAIToons-${padded}.jpg`;
-    lbImage.src = src;
-    lbImage.alt = `Leo AI Toons #${currentNum}`;
-    lbTitle.textContent = `Leo AI Toons #${currentNum}`;
-    lbTag.textContent = isLatest ? 'LATEST &mdash; latest.jpg (#28)' : `Leo AI Toons #${currentNum}`;
-    lbTag.style.display = isLatest ? 'inline-block' : 'none';
-  }
-  function openLightbox(imgEl) {
-    const num = imgEl.getAttribute('data-number');
-    showLightboxNumber(num);
-    lightbox.setAttribute('aria-hidden', 'false');
-    lightbox.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function goLightboxPrev() {
-    let idx = numbers.indexOf(currentNum);
-    if (idx > 0) showLightboxNumber(numbers[idx - 1]);
-  }
-  function goLightboxNext() {
-    let idx = numbers.indexOf(currentNum);
-    if (idx < numbers.length - 1) showLightboxNumber(numbers[idx + 1]);
-  }
-  function closeLightbox() {
-    lightbox.setAttribute('aria-hidden', 'true');
-    lightbox.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  lbClose.addEventListener('click', closeLightbox);
-  lbPrev.addEventListener('click', (e) => { e.stopPropagation(); goLightboxPrev(); });
-  lbNext.addEventListener('click', (e) => { e.stopPropagation(); goLightboxNext(); });
-  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
-    if (lightbox.classList.contains('open')) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); goLightboxPrev(); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); goLightboxNext(); }
-    }
-  });
-</script>
+<dialog class="viewer" id="viewer" aria-label="Enlarged cartoon">
+  <div class="viewer-bar"><p id="viewerTitle"></p><button type="button" id="viewerZoom" aria-pressed="false">Zoom in</button><button type="button" id="viewerClose">Close</button></div>
+  <div class="viewer-pan" id="viewerPan"><img id="viewerImg" src="data:," alt=""></div>
+  <div class="viewer-nav"><a id="vOlder"><span aria-hidden="true">←</span> Older</a><a id="vNewer">Newer <span aria-hidden="true">→</span></a></div>
+</dialog>
+<p class="toast" id="toast" role="status"></p>
 
+<script src="js/cartoons.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
