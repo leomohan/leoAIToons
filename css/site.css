@@ -3,7 +3,7 @@
    base rules are the mobile layout, and the tablet and desktop rules add to it. */
 @font-face { font-family: Grandstander; src: url(../fonts/grandstander.woff2) format('woff2'); font-weight: 600 800; font-display: swap; }
 @font-face { font-family: 'Work Sans'; src: url(../fonts/worksans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
-:root { --gold: #ffc52e; --ink: #17130f; --paper: #fff; --red: #c4211c; --mat: #f1eeea; --grey: #5e574f; --side: 16px; --line: 3px solid var(--ink); }
+:root { --gold: #f4d58a; --butter: #fbefcf; --ink: #17130f; --paper: #fff; --red: #c4211c; --mat: #f1eeea; --grey: #5e574f; --side: 16px; --line: 3px solid var(--ink); }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 59px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -36,7 +36,7 @@ h2 { font-size: 30px; }
 .view-switch span { display: none; }
 
 /* the cartoon on show */
-.stage { background: var(--gold); border-bottom: var(--line); padding-bottom: 22px; }
+.stage { background: var(--butter); border-bottom: var(--line); padding-bottom: 22px; }
 .frame { display: block; width: 100%; padding: 0; border: 0; border-bottom: var(--line); background: var(--mat); cursor: zoom-in; }
 .frame img { width: 100%; margin: 0 auto; }
 .info { padding: 18px var(--side) 0; }
@@ -132,7 +132,7 @@ details p { max-width: 60ch; }
 [data-view="desktop"] .about { padding-top: 52px; padding-bottom: 60px; font-size: 19px; }
 @media (hover: hover) {
   .grid a:hover b { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-  .pager a[href]:hover, .topics button:not([aria-pressed="true"]):hover, .view-switch button:not([aria-pressed="true"]):hover { background: #ffe9ae; }
+  .pager a[href]:hover, .topics button:not([aria-pressed="true"]):hover, .view-switch button:not([aria-pressed="true"]):hover { background: #fbefcf; }
 }
 @media (max-width: 359px) { .brand { font-size: 18px; } .brand img { width: 36px; height: 36px; } }
 
